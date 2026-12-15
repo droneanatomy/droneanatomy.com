@@ -101,8 +101,8 @@ export default function FlightControllerPage() {
               <Image
                 src="/images/fc/fc-float.webp"
                 alt="The DroneAnatomy flight controller at an angle: the enclosed flight core, rows of latching ports and the unified connector."
-                width={2086}
-                height={1644}
+                width={1848}
+                height={1250}
                 priority
                 sizes="(max-width: 899px) 86vw, 48vw"
                 className={styles.heroBoard}

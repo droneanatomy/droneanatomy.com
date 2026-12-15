@@ -12,6 +12,10 @@
  * exists.
  *
  *   node scripts/cutout-fc-angle.mjs <photo> <out.webp> [dark=110] [width=2000]
+ *
+ * The hero (fc-float.webp) is IMG_0032 run at width 3024. It is a HEIC,
+ * which sharp cannot decode; convert it to PNG first (Windows Photos, or
+ * the Windows imaging codec) and pass the PNG.
  */
 
 import sharp from 'sharp';

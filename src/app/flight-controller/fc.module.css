@@ -187,9 +187,9 @@
 
 .heroFloatWrap {
   position: relative;
-  /* 1.27 is the cut-out's aspect; the last term keeps the board clear of
+  /* 1.48 is the cut-out's aspect; the last term keeps the board clear of
      the header and the copy on short screens. */
-  width: min(40vw, 660px, calc((100svh - 400px) * 1.27));
+  width: min(44vw, 740px, calc((100svh - 400px) * 1.48));
 }
 
 .heroFloat {
