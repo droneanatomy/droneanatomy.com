@@ -52,6 +52,7 @@ const SOCIAL = [
    and listing it twice makes the shorter list look like an oversight. */
 const QUICK = [
   { label: 'P10 Pro', href: '/products/p10-pro' },
+  { label: 'Flight Controller', href: '/flight-controller' },
   { label: 'Mission', href: '/about' },
   { label: 'Updates', href: '/updates' },
   { label: 'Careers', href: '/careers' },

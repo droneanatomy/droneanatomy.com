@@ -14,6 +14,7 @@
 
 import { SITE_URL, SITE_NAME } from './site';
 import { P10_FACTS, P10_SPEC, P10_FAQ, SIZE_CLAIM } from './products/p10-pro/spec';
+import { FC } from './flight-controller/content';
 
 const SUMMARY =
   `${SITE_NAME} designs and manufactures autonomous drones in India, with the airframe, ` +
@@ -40,6 +41,11 @@ const PRODUCTS = [
     name: 'Mini',
     path: '/products/mini',
     desc: 'Compact airframe that folds into a case carried by the crew, running the same stack as the rest of the fleet.',
+  },
+  {
+    name: FC.longName,
+    path: FC.path,
+    desc: FC.summary,
   },
 ];
 

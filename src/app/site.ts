@@ -38,6 +38,7 @@ export const ROUTES: readonly {
   { path: '/products/cyclops', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/products/noxr-1', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/products/mini', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/flight-controller', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/about', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/contact', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/careers', priority: 0.6, changeFrequency: 'weekly' },

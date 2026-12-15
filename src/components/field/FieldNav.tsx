@@ -166,6 +166,15 @@ const SECTIONS: NavSection[] = [
           { label: 'Mini', desc: 'The smallest complete airframe', href: '/products/mini' },
         ],
       },
+      {
+        /* Not an airframe, but it is what the airframes fly on, and
+           Systems is the one section the bar surfaces. A rail of its own
+           so it does not read as a fifth aircraft. */
+        kicker: 'Avionics',
+        items: [
+          { label: 'Flight controller', desc: 'Made in India, certification-ready', href: '/flight-controller' },
+        ],
+      },
     ],
   },
   {
