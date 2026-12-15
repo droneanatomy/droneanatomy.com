@@ -532,6 +532,82 @@
   }
 }
 
+/* ---- the board on a phone: a stepper ------------------------------
+
+   There is no margin on a phone for leaders to run into, so the pointers
+   become a sequence instead. FcMotion adds .stepper to the stage (so with
+   no JS, or reduced motion, the plain list above is what shows): the stage
+   is one screen tall and pinned, the board sits in it, and the five
+   captions are stacked in ONE grid cell under it, crossfading as the dot
+   they belong to lights up. The bar under them is how far through you are. */
+
+.stepProgress {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  .stepper {
+    height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 22px;
+    /* Room for the header when it slides back in. */
+    padding: 64px 0 20px;
+  }
+
+  /* 0.614 is the top-down cut-out's aspect (1119 / 1823); the board takes
+     what height is left after the caption block. */
+  .stepper .board {
+    width: min(70vw, calc((100svh - 330px) * 0.614));
+    margin: 0;
+  }
+
+  .stepper .dot {
+    width: 16px;
+    height: 16px;
+    margin: -8px 0 0 -8px;
+  }
+
+  .stepper .labels {
+    margin-top: 0;
+    width: 100%;
+    display: grid;
+    min-height: 128px;
+  }
+
+  .stepper .label {
+    grid-area: 1 / 1;
+    text-align: center;
+  }
+
+  .stepper .labelTitle {
+    font-size: 18px;
+  }
+
+  .stepper .labelBody {
+    max-width: 34ch;
+    margin-inline: auto;
+    margin-top: 6px;
+    font-size: 14px;
+  }
+
+  .stepper .stepProgress {
+    display: block;
+    width: 120px;
+    height: 2px;
+    background: rgba(16, 20, 11, 0.12);
+  }
+
+  .stepProgressBar {
+    display: block;
+    height: 100%;
+    background: var(--ink);
+    transform-origin: left center;
+  }
+}
+
 /* ---- made in India: the country behind the words ----------------
 
    The outline is a MASK over a cream wash, so its strength is just the

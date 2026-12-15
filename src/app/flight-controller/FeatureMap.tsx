@@ -11,8 +11,9 @@
 
    ONE LIST, TWO LAYOUTS. On desktop the <li>s are lifted out of flow and
    placed in the two margins at their point's height; on a phone they fall
-   back into a plain list under the board, with the dots marked on it.
-   No caption is written twice.
+   back into a plain list under the board. With motion on, FcMotion turns
+   that phone layout into a STEPPER: the board pins, one dot lights at a
+   time and its caption shows under the board. No caption is written twice.
 
    THE GEOMETRY. The stage is STAGE_ASPECT wide, the board fills its
    height and is centred, and the margins start at LABEL_EDGE from either
@@ -44,6 +45,7 @@ export function FeatureMap() {
   return (
     <div
       className={styles.stage}
+      data-m="fstage"
       style={
         {
           '--stage-aspect': STAGE_ASPECT,
@@ -100,6 +102,12 @@ export function FeatureMap() {
           </li>
         ))}
       </ul>
+
+      {/* Phones only, and only once FcMotion has turned the stage into a
+          stepper: how far through the five you are. */}
+      <span className={styles.stepProgress} aria-hidden="true">
+        <span className={styles.stepProgressBar} data-m="fprogress" />
+      </span>
     </div>
   );
 }

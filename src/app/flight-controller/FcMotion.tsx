@@ -25,8 +25,8 @@
                   turn — dot, leader drawn out to the margin, title, the
                   caption read in word by word, the last one stepping back —
                   scrubbed to the scroll, the way the product pages
-                  annotate their aircraft. Desktop only; on a phone the
-                  numbered dots simply pop in.
+                  annotate their aircraft. On a phone the board pins
+                  and lights one dot at a time, its caption under it.
 
    Reduced motion gets none of it. gsap.matchMedia reverts everything the
    moment the preference changes, so nothing is left half-applied.
@@ -34,6 +34,7 @@
 
 import { useRef, type ReactNode } from 'react';
 import { gsap, ScrollTrigger, SplitText, useGSAP } from '@/components/motion/gsap-setup';
+import styles from './fc.module.css';
 
 export function FcMotion({ className, children }: { className?: string; children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
@@ -268,26 +269,58 @@ export function FcMotion({ className, children }: { className?: string; children
         tl.to([...dots, ...labels], { opacity: 1, duration: 0.4 }).to({}, { duration: 0.5 });
       });
 
-      /* ---- the board, phones: the numbered dots pop in ------------- */
+      /* ---- the board, phones: a pinned stepper ---------------------
+         No margins for leaders on a phone, so the pointers come as a
+         sequence: the stage pins, one dot lights up at a time (bigger, a
+         yellow glow, the rest dimmed) and its caption fades in under the
+         board. The stage only takes its stepper layout here, so without
+         this — no JS, reduced motion — the plain list stays. */
       mm.add('(prefers-reduced-motion: no-preference) and (max-width: 899px)', () => {
         const section = el.querySelector<HTMLElement>('[data-m="board"]');
-        if (!section) return;
-        gsap.from(q('[data-m="fdot"]', section), {
-          scale: 0,
-          autoAlpha: 0,
-          duration: 0.5,
-          ease: 'back.out(2)',
-          stagger: 0.12,
-          scrollTrigger: { trigger: section.querySelector('[data-m="fboard"]'), start: 'top 70%', once: true },
+        const stage = section?.querySelector<HTMLElement>('[data-m="fstage"]');
+        if (!section || !stage) return;
+        const dots = q('[data-m="fdot"]', section);
+        const labels = q('[data-m="flabel"]', section);
+        const bar = section.querySelector('[data-m="fprogress"]');
+        const n = dots.length;
+        if (!n) return;
+
+        stage.classList.add(styles.stepper);
+
+        /* Two shadows in both states, so GSAP can tween between them: the
+           dark ring every dot has, and the glow only the live one shows. */
+        const idle = { scale: 0.75, opacity: 0.4, boxShadow: '0 0 0 3px rgba(16,20,11,0.85), 0 0 0 0px rgba(255,252,0,0)' };
+        const live = { scale: 1.35, opacity: 1, boxShadow: '0 0 0 3px rgba(16,20,11,0.85), 0 0 0 9px rgba(255,252,0,0.4)' };
+
+        /* The first one is already lit when the stage arrives. */
+        gsap.set(dots, idle);
+        gsap.set(dots[0], live);
+        gsap.set(labels, { autoAlpha: 0, y: 14 });
+        gsap.set(labels[0], { autoAlpha: 1, y: 0 });
+        if (bar) gsap.set(bar, { scaleX: 1 / n });
+
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: stage,
+            start: 'top top',
+            end: `+=${n * 70}%`,
+            pin: true,
+            scrub: 0.6,
+            anticipatePin: 1,
+          },
         });
-        gsap.from(q('[data-m="flabel"]', section), {
-          y: 24,
-          autoAlpha: 0,
-          duration: 0.8,
-          ease: 'power3.out',
-          stagger: 0.08,
-          scrollTrigger: { trigger: section.querySelector('ol'), start: 'top 85%', once: true },
-        });
+
+        tl.to({}, { duration: 0.5 });
+        for (let i = 1; i < n; i++) {
+          tl.to(labels[i - 1], { autoAlpha: 0, y: -14, duration: 0.3 })
+            .to(dots[i - 1], { ...idle, duration: 0.3 }, '<')
+            .to(dots[i], { ...live, duration: 0.3, ease: 'back.out(2)' }, '<')
+            .to(labels[i], { autoAlpha: 1, y: 0, duration: 0.3 }, '<0.15');
+          if (bar) tl.to(bar, { scaleX: (i + 1) / n, duration: 0.3, ease: 'none' }, '<');
+          tl.to({}, { duration: 0.5 });
+        }
+
+        return () => stage.classList.remove(styles.stepper);
       });
 
       /* Fonts and the hero image can land after this runs and move every
